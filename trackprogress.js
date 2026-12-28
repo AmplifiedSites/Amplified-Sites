@@ -47,6 +47,14 @@ async function fetchOrder(orderId) {
         );
 
         if (!response.ok) {
+            const errorBody = await response.text();
+
+            console.error("ORDER LOOKUP FAILED:", {
+                status: response.status,
+                statusText: response.statusText,
+                response: errorBody
+            });
+
             return null;
         }
 
