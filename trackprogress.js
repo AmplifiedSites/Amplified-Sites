@@ -21,12 +21,8 @@ async function fetchOrder(orderId) {
 
     const cleaned = formatOrderId(orderId);
 
-    const clientEmail =
-        sessionStorage.getItem("tracking_email") ||
-        localStorage.getItem("client_email");
-
-    if (!cleaned || !clientEmail) {
-        console.error("Missing order number or customer email.");
+        if (!cleaned) {
+        console.error("Missing order number.");
         return null;
     }
 
@@ -40,8 +36,7 @@ async function fetchOrder(orderId) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    order_id: cleaned,
-                    client_email: clientEmail.trim().toLowerCase()
+                order_id: cleaned
                 })
             }
         );
@@ -246,7 +241,7 @@ async function handleTrack(autoOrderId = null) {
 
     if (!order) {
         console.error("Tracking failed: Order lookup returned no result.");
-        alert("Order not found. Please check your order number and email.");
+        alert("Unable to retrieve your order. Please check your order number or try again later.");
         return;
     }
 
